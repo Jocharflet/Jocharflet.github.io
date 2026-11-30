@@ -34,7 +34,7 @@
     <div class="prose">
       <h1>Lab architecture blueprint</h1>
       <p class="lede">The end-to-end governed data flow in the lab, across structured sources (SQL and the data lake) and unstructured sources (SharePoint): discover, classify, protect, secure access, and ground AI.</p>
-      <div class="callout"><p><strong>How to read this.</strong> Read top to bottom as the life of HR data in the lab. The status column separates what is live from what is pending or deferred. The final table lists enterprise controls we designed but did not deploy, mostly for licensing or cost reasons. Deferred does not mean missing.</p></div>
+      <div class="callout"><p><strong>How to read this.</strong> Read top to bottom as the life of HR data in the lab. The status column separates what is live from what is pending or deferred. The final table lists enterprise controls we designed but did not deploy, mostly for licensing or cost reasons. Each deferred item is a documented decision with its reason, not an oversight.</p></div>
     </div>
     <section class="wide">
       <div class="table-wrap"><table><caption>Governed data flow, as documented September 2026</caption>
@@ -47,7 +47,7 @@
           <tr><td>2. Classify and tag</td><td>Microsoft Purview Data Map</td><td>Pay-as-you-go scan <code>&lt;scan-name&gt;</code>: 66 of 128 columns classified, about half by built-in and half by custom classifiers</td><td><span class="sev sev-low">Live</span></td></tr>
           <tr><td class="blank"></td><td>Purview sensitivity labels</td><td>Public, Internal, Confidential, Restricted (high-water mark). Published; tenant file labeling enabled in September 2026.</td><td><span class="sev sev-med">Pending</span> Applying to documents</td></tr>
           <tr><td>3. Protect and retain</td><td>Purview data lifecycle management</td><td>HR records retention label applied to the 2 genuine HR records</td><td><span class="sev sev-low">Live</span></td></tr>
-          <tr><td class="blank"></td><td>Purview DLP</td><td>Defined as the next phase</td><td><span class="sev sev-med">Pending</span> Not started</td></tr>
+          <tr><td class="blank"></td><td>Purview DLP</td><td>Defined as the next phase</td><td><span class="sev sev-med">Pending</span> Next phase</td></tr>
           <tr><td>4. Secure access</td><td>Microsoft Entra ID</td><td>Role-based access, Conditional Access with MFA, least privilege</td><td><span class="sev sev-low">Live</span></td></tr>
           <tr><td class="blank"></td><td>Entra Agent ID (preview)</td><td>A non-human identity for the agent, with a named human sponsor separate from the owner</td><td><span class="sev sev-low">Live</span></td></tr>
           <tr><td class="blank"></td><td>Managed identities and Key Vault</td><td>No stored secrets for pipelines and services; soft-delete and purge protection on</td><td><span class="sev sev-low">Live</span></td></tr>

@@ -55,7 +55,7 @@
     </section>
     <div class="prose">
       <p>A single AI request can pass through a model, an MCP server, and other agents. Governing all three under one runtime, with shared authentication, content safety, and telemetry, gives one governance story instead of one per protocol.</p>
-      <h2 id="cost">Why it stays a design</h2>
+      <h2 id="cost">Why it is a design for now</h2>
       <ul>
         <li>The AI policies do not run on the Consumption tier, which is the tier that scales to zero.</li>
         <li>The cheapest tier that supports them was the Developer tier at about $50 a month standing cost (our estimate from Azure pricing in September 2026; check current pricing). That is above the lab’s budget of about $45 a month for everything.</li>
@@ -63,7 +63,7 @@
         <li>A third-party gateway was considered and dropped to keep the design all-Azure.</li>
       </ul>
 
-      <p>Deciding not to build something because it fails a cost test is a governance outcome. The design still delivers most of the value: the policy model, the control points, and what a live proof would need to show.</p>
+      <p>Deciding not to build something because it fails a cost test is a governance outcome. The design still captures the policy model, the control points, and exactly what a live proof would need to show, so it can be built quickly if the cost case changes.</p>
       <p><a href="../lab.html">Back to Hands-on lab</a></p>
     </div>
 
