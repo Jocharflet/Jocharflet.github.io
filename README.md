@@ -41,8 +41,15 @@ Every case study is labeled at the top as either **hypothetical** or **anonymize
 | `templates/board-reporting-template.html` | One-page quarterly board and executive report |
 | `css/style.css` | Shared stylesheet for all pages |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
+| `favicon.svg`, `apple-touch-icon.png` | Site icon (JF monogram) |
+| `images/share-card.png` | 1200x630 link preview image used by Open Graph and Twitter tags |
+| `sitemap.xml`, `robots.txt` | Search engine sitemap (regenerated on each publish) |
 
 No build step, frameworks, or external dependencies. Templates print cleanly (navigation is hidden in print view), so they can be saved as PDF from the browser.
+
+## Page head and footer
+
+Every page carries a canonical link, icon links, Open Graph and Twitter card tags between `<!-- meta:start -->` and `<!-- meta:end -->`, and a contact line in the footer. These are added by a small script before each publish; if you edit by hand, copy the block from another page and change the URL, title and description.
 
 ## Lab pages
 

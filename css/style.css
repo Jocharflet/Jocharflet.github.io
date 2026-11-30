@@ -287,3 +287,4 @@ a.button:hover { filter: brightness(1.1); }
 
 /* ---------- Lab status ---------- */
 .sev-none { color: var(--muted); background: var(--surface); border: 1px solid var(--border); }
+.card h2 { margin: 0 0 0.5rem; padding-top: 0; border-top: 0; font-size: 1.05rem; }
