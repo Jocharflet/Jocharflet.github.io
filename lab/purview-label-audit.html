@@ -29,12 +29,12 @@
   <main>
     <div class="notice" role="note">
       <strong>Real lab work.</strong>
-      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+      Built and tested by us in our own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects our build records as of September 2026, not a live audit.
     </div>
     <div class="prose">
       <h1>Labels published, never applied</h1>
-      <p class="lede">A compliance audit of my own lab found that four sensitivity labels had been published to every user and applied to nothing. The configuration looked complete. It was not working.</p>
-      <div class="callout"><p><strong>How to read this.</strong> This is a finding against my own build, written the way I would write one for a client: what was expected, what the live state showed, why, the fix, and the evidence. The lesson matters more than the product details.</p></div>
+      <p class="lede">A compliance audit of our own lab found that four sensitivity labels had been published to every user and applied to nothing. The configuration looked complete. It was not working.</p>
+      <div class="callout"><p><strong>How to read this.</strong> This is a finding against our own build, written the way we would write one for a client: what was expected, what the live state showed, why, the fix, and the evidence. The lesson matters more than the product details.</p></div>
       <h2 id="finding">What the audit found (September 2026)</h2>
     </div>
     <section class="wide">
@@ -52,7 +52,7 @@
     <div class="prose">
       <h2 id="fix">The fix</h2>
       <ul>
-        <li>Enabled tenant file labeling with <code>Set-SPOTenant -EnableAIPIntegration $true</code> and PDF labeling with <code>-EnableSensitivityLabelforPDF $true</code>. Both were verified as True. Propagation can take up to 24 hours before the option appears in the library; manual labeling of the documents was the next step at the time of my last record.</li>
+        <li>Enabled tenant file labeling with <code>Set-SPOTenant -EnableAIPIntegration $true</code> and PDF labeling with <code>-EnableSensitivityLabelforPDF $true</code>. Both were verified as True. Propagation can take up to 24 hours before the option appears in the library; manual labeling of the documents was the next step at the time of our last record.</li>
         <li>Applied the retention label to the two documents that are genuine HR records. The other five are policy, reference, or strategy documents and correctly have no HR-records retention.</li>
         <li>Verified each change in the library view and the per-document compliance details.</li>
       </ul>
@@ -69,10 +69,10 @@
 
       <p>The lab’s labels are classification-only with no encryption, so the retrieval layer can still read the documents. Encrypting labels would need a different design for AI grounding.</p>
       <h2 id="boundaries">Where Business Premium stops</h2>
-      <p>Server-side auto-labeling, administrative-unit scoping, and Content explorer require E5 or an add-on. I used the free per-document compliance details and library columns instead. Licensing changes, so confirm current entitlements with Microsoft.</p>
+      <p>Server-side auto-labeling, administrative-unit scoping, and Content explorer require E5 or an add-on. We used the free per-document compliance details and library columns instead. Licensing changes, so confirm current entitlements with Microsoft.</p>
       <h2 id="lesson">Lesson: verify, don’t assume</h2>
-      <p>Published is not applied. A green status in a policy screen says the policy exists, not that it is doing anything. The audit question is always: show me an item that carries the label.</p>
-      <p>At scale, an organization would not label by hand or rely on a custom column. It would use automatic labeling to classify the estate, and labels would drive DLP and retention. Manual labeling is the lab’s Business Premium workaround, and I document it as one.</p>
+      <p>Published is not applied. A green status in a policy screen says the policy exists, not that it is doing anything. The audit question is always: show us an item that carries the label.</p>
+      <p>At scale, an organization would not label by hand or rely on a custom column. It would use automatic labeling to classify the estate, and labels would drive DLP and retention. Manual labeling is the lab’s Business Premium workaround, and we document it as one.</p>
       <p><a href="../lab.html">Back to Hands-on lab</a></p>
     </div>
 

@@ -29,12 +29,12 @@
   <main>
     <div class="notice" role="note">
       <strong>Real lab work.</strong>
-      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+      Built and tested by us in our own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects our build records as of September 2026, not a live audit.
     </div>
     <div class="prose">
       <h1>Secure-RAG access trimming</h1>
-      <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. I built that layer and proved it with two roles.</p>
-      <div class="callout"><p><strong>How to read this.</strong> The first half is what I deployed and tested. The second half is the repeatable pattern, which is what transfers to a real organization. Watch for the honest boundary: the role is passed in the request because the lab has one user. Production would use real Entra ID identity.</p></div>
+      <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. We built that layer and proved it with two roles.</p>
+      <div class="callout"><p><strong>How to read this.</strong> The first half is what we deployed and tested. The second half is the repeatable pattern, which is what transfers to a real organization. Watch for the honest boundary: the role is passed in the request because the lab has one user. Production would use real Entra ID identity.</p></div>
       <h2 id="principle">The principle</h2>
       <p>Enforce authorization <em>before</em> retrieval returns content to the model, not after. Retrieval, not generation, is the security enforcement point. If filtering happens late, the sensitive content has already been pulled into the prompt.</p>
 
@@ -70,15 +70,15 @@
 
     </section>
     <div class="prose">
-      <p>Each audit record holds the role, the query, the retrieved document and chunk IDs, every enforcement action with its reason, and the final response. I queried the records live in KQL.</p>
-      <div class="callout"><p><strong>Note on the EU AI Act, Article 12.</strong> Article 12 requires high-risk AI systems to automatically record events (logs) over their lifetime so that their operation can be traced. It does not list specific fields. Logging the retrieved document and chunk IDs, each enforcement action, and the final response is my design choice for meeting that kind of traceability duty in a retrieval system. The application date for the high-risk obligations has been changed by a later amendment, so I do not state a date here. For current dates and their verification status, see the <a href="http://hiag.online/regulatory-tracker.html" target="_blank" rel="noopener">HIAG AI Rules Tracker</a>. Verify current status before relying on any date.</p></div>
+      <p>Each audit record holds the role, the query, the retrieved document and chunk IDs, every enforcement action with its reason, and the final response. We queried the records live in KQL.</p>
+      <div class="callout"><p><strong>Note on the EU AI Act, Article 12.</strong> Article 12 requires high-risk AI systems to automatically record events (logs) over their lifetime so that their operation can be traced. It does not list specific fields. Logging the retrieved document and chunk IDs, each enforcement action, and the final response is our design choice for meeting that kind of traceability duty in a retrieval system. The application date for the high-risk obligations has been changed by a later amendment, so we do not state a date here. For current dates and their verification status, see the <a href="http://hiag.online/regulatory-tracker.html" target="_blank" rel="noopener">HIAG AI Rules Tracker</a>. Verify current status before relying on any date.</p></div>
 
       <h3 id="boundaries">Honest boundaries</h3>
       <ul>
         <li>Identity is simulated. The role is sent in the request because the tenant has one user. Production would pass real Entra ID identity and use the Azure AI Search security filter on a <code>group_ids</code> field. The logic is the same; the identity is real.</li>
         <li>Classification tier stands in for group membership in the lab.</li>
         <li>The function key was rotated after testing.</li>
-        <li>The build hit two governance-policy blocks: a resource created without required tags, and a workspace the platform created automatically. I fixed both by complying with the policy, not by weakening it.</li>
+        <li>The build hit two governance-policy blocks: a resource created without required tags, and a workspace the platform created automatically. We fixed both by complying with the policy, not by weakening it.</li>
       </ul>
 
 

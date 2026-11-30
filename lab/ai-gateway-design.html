@@ -29,12 +29,12 @@
   <main>
     <div class="notice" role="note">
       <strong>Real lab work.</strong>
-      Built and tested by me in my own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects my build records as of September 2026, not a live audit.
+      Built and tested by us in our own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects our build records as of September 2026, not a live audit.
     </div>
     <div class="prose">
       <h1>AI gateway governance (design)</h1>
       <p class="lede">Classification, labels, and retention govern the data. An AI gateway governs the traffic and behavior: every AI consumer calls models through one control point, so policies are enforced once, whichever model or agent is called.</p>
-      <div class="callout"><p><strong>How to read this.</strong> This is a design, not a deployment. Nothing is provisioned. The cost reasoning for keeping it on paper is part of the work. Policy names are Azure API Management GenAI gateway capabilities as I checked them in September 2026; confirm them against current Microsoft documentation.</p></div>
+      <div class="callout"><p><strong>How to read this.</strong> This is a design, not a deployment. Nothing is provisioned. The cost reasoning for keeping it on paper is part of the work. Policy names are Azure API Management GenAI gateway capabilities as we checked them in September 2026; confirm them against current Microsoft documentation.</p></div>
       <p><strong>Status:</strong> <span class="sev sev-med">Design only</span> No infrastructure, no cost.</p>
       <h2 id="design">The design</h2>
     </div>
@@ -58,7 +58,7 @@
       <h2 id="cost">Why it stays a design</h2>
       <ul>
         <li>The AI policies do not run on the Consumption tier, which is the tier that scales to zero.</li>
-        <li>The cheapest tier that supports them was the Developer tier at about $50 a month standing cost (my estimate from Azure pricing in September 2026; check current pricing). That is above the lab’s budget of about $45 a month for everything.</li>
+        <li>The cheapest tier that supports them was the Developer tier at about $50 a month standing cost (our estimate from Azure pricing in September 2026; check current pricing). That is above the lab’s budget of about $45 a month for everything.</li>
         <li>An optional live proof would deploy the Developer tier, prove the token-limit, content-safety, and metric policies, and delete it, for an estimated $3 to $5 over two to three days.</li>
         <li>A third-party gateway was considered and dropped to keep the design all-Azure.</li>
       </ul>
