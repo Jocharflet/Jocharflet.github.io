@@ -51,7 +51,7 @@
     </div>
     <div class="prose">
       <h1>Secure-RAG access trimming</h1>
-      <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. We built that layer and proved it with two roles.</p>
+      <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. We built that layer and tested it by asking the same question as two different users.</p>
       <div class="callout"><p><strong>How to read this.</strong> The first half is what we deployed and tested. The second half is the repeatable pattern, which is what transfers to a real organization. Note the boundary and the path past it: the role is passed in the request because the lab has one user. Production replaces it with real Entra ID identity; the trimming logic stays the same.</p></div>
     </div>
     <section class="wide glance" aria-label="At a glance">
@@ -59,7 +59,7 @@
       <div class="table-wrap"><table>
         <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
         <tbody>
-          <tr><td>Data leaking across roles through AI answers</td><td>Documents are trimmed by role before retrieval hands anything to the model</td><td>Retrieval layer</td><td><span class="sev sev-low">Proven</span> Same question, two roles: 7 of 7 documents versus 5 of 7, with Restricted and Confidential content withheld</td><td>Identity is simulated in a single-user lab. Production uses real Entra ID identity and search security filters on group membership.</td></tr>
+          <tr><td>Data leaking across roles through AI answers</td><td>Documents are trimmed by role before retrieval hands anything to the model</td><td>Retrieval layer</td><td><span class="sev sev-low">Proven</span> Tested by asking the same question as two different users. An HR user’s answer drew on all 7 documents, and a general employee’s drew on 5, with the 2 HR-only documents withheld</td><td>Identity is simulated in a single-user lab. Production uses real Entra ID identity and search security filters on group membership.</td></tr>
           <tr><td>Unknown or unclassified content treated as safe</td><td>Fail closed: an unknown classification tier or role is denied</td><td>Retrieval layer</td><td><span class="sev sev-low">Built</span> Part of the deployed authorization logic; the two-role test did not exercise an unknown tier</td><td>Production adds alerting when documents arrive without a classification.</td></tr>
           <tr><td>Stolen or leaked credentials for data access</td><td>Managed identity with a read-only data role; no stored secrets for data access</td><td>Identity</td><td><span class="sev sev-low">Proven</span> The service reads governed metadata without any stored credential</td><td>The test endpoint key was rotated after testing. Production puts Entra ID authentication in front of the service.</td></tr>
           <tr><td>Decisions that cannot be reconstructed after an incident</td><td>One audit record per decision: role, query, documents and chunks retrieved, each trim and its reason, final response</td><td>Logging, in a dedicated workspace</td><td><span class="sev sev-low">Proven</span> Records queried live</td><td>Production adds alerting on the audit stream and a defined log retention period.</td></tr>
@@ -98,7 +98,7 @@
 
     </section>
     <div class="prose">
-      <h3 id="proof">Proof: same question, two roles</h3>
+      <h3 id="proof">Proof: the same question from two different users</h3>
       <p>The question asked for a summary of a sample employee’s performance improvement plan (PIP), a Restricted document.</p>
     </div>
     <section class="wide">
