@@ -53,6 +53,30 @@
       <h1>AI gateway governance (design)</h1>
       <p class="lede">Classification, labels, and retention govern the data. An AI gateway governs the traffic and behavior: every AI consumer calls models through one control point, so policies are enforced once, whichever model or agent is called.</p>
       <div class="callout"><p><strong>How to read this.</strong> This is a design, not a deployment. Nothing is provisioned. The cost reasoning for keeping it on paper is part of the work. Policy names are Azure API Management GenAI gateway capabilities as we checked them in September 2026; confirm them against current Microsoft documentation.</p></div>
+    </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Harmful prompts or responses</td><td>Content safety screening on prompts and responses</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td>A live proof would show the policy blocking test prompts.</td></tr>
+          <tr><td>Abuse, runaway use, and cost spikes</td><td>Token limits and quotas per consumer, enforced before the model</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td>A live proof would show over-limit requests rejected.</td></tr>
+          <tr><td>Key sprawl and shared secrets</td><td>Entra ID-backed key per consumer; managed identity from gateway to models</td><td>Identity</td><td><span class="sev sev-med">Design only</span></td><td>A live proof would confirm no consumer holds a model key.</td></tr>
+          <tr><td>Blind spots across models, tools, and agents</td><td>One control point for model, MCP, and agent-to-agent traffic</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td>Coverage of MCP and agent traffic needs confirming against current Microsoft documentation.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Accountability for AI use</td><td>Token usage recorded per consumer for chargeback and capacity</td><td>Gateway telemetry</td><td><span class="sev sev-med">Design only</span></td><td>Built when the cost case supports it.</td></tr>
+          <tr><td>One policy across vendors</td><td>A single endpoint fronting several model providers</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td>Provider coverage confirmed at build time.</td></tr>
+          <tr><td>Spending decisions</td><td>A written cost test before any build</td><td>Program</td><td><span class="sev sev-low">Proven</span> The test kept the gateway as a design</td><td>Optional low-cost proof defined.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Every row here is a design. Nothing in this table has been deployed.</p>
+    </section>
+    <div class="prose">
       <p><strong>Status:</strong> <span class="sev sev-med">Design only</span> No infrastructure, no cost.</p>
       <h2 id="design">The design</h2>
     </div>

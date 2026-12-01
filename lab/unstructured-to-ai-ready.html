@@ -53,6 +53,29 @@
       <h1>Unstructured content to AI-ready</h1>
       <p class="lede">Most sensitive information lives in documents, not database columns. This work takes a governed SharePoint library and makes it usable by an AI agent without losing track of how each document is classified.</p>
       <div class="callout"><p><strong>How to read this.</strong> Look at the two decisions near the end. The agent tells users how a document is classified but does not pretend that is access control, and governance metadata lives in its own layer instead of being written into every document.</p></div>
+    </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Credential theft from the sync</td><td>Managed identity calling Microsoft Graph, with access granted to one site only</td><td>Identity</td><td><span class="sev sev-low">Proven</span> The sync runs with no stored credentials</td><td>Production adds a periodic review of site-level grants.</td></tr>
+          <tr><td>False confidence in prompt-level refusals</td><td>Prompt-level refusal rejected as a control; the agent discloses classification instead (rung 1)</td><td>AI layer</td><td><span class="sev sev-low">Proven</span> Classification disclaimer appears on answers drawn from Restricted content</td><td>Rung 1 informs; it does not enforce. Enforcement is rung 2, retrieval trimming.</td></tr>
+          <tr><td>Silent configuration drift in the agent</td><td>A check that the agent’s knowledge sources are still attached</td><td>AI configuration</td><td><span class="sev sev-low">Proven</span> The check caught a detached knowledge base</td><td>Production automates drift detection and alerts on it.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Nothing lands unclassified</td><td>Classification tier required on every document; jurisdiction tagged</td><td>Source library</td><td><span class="sev sev-low">Proven</span> All 7 sample documents carry a tier and jurisdiction</td><td>Tagging is manual in the lab. Production uses automatic labeling.</td></tr>
+          <tr><td>Governance metadata stays with the content</td><td>A separate, queryable metadata table synced beside the documents</td><td>Data lake</td><td><span class="sev sev-low">Proven</span> Classification, jurisdiction, and retention tag available to the agent</td><td>Production adds a scheduled scan so the synced copies appear in the data catalog.</td></tr>
+          <tr><td>Lineage between documents and records</td><td>Employee ID joins documents to structured HR records</td><td>Data lake</td><td><span class="sev sev-low">Proven</span> Included in the metadata table</td><td>Production adds lineage capture in the catalog.</td></tr>
+          <tr><td>Metadata that scales</td><td>Governance kept in its own layer instead of rewriting source documents</td><td>Architecture</td><td><span class="sev sev-low">Proven</span> Header injection was considered and dropped</td><td>None.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <div class="prose">
       <h2 id="library">The governed library</h2>
       <p>A SharePoint document library (<code>&lt;governed-library&gt;</code>) uses a governed content model: a Term Store and managed-metadata columns. Each of 7 sample documents carries a required Classification Tier (Public, Internal, Confidential, Restricted) and one or more of 5 jurisdictions.</p>
       <h2 id="sync">Sync to the data lake with no stored credentials</h2>

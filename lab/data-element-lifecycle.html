@@ -54,6 +54,29 @@
       <p class="lede">Two private data elements followed from creation to disposal: a structured Social Security number in Azure SQL, and an unstructured private PDF in SharePoint. The same governance model applies to both. The mechanisms differ.</p>
       <div class="callout"><p><strong>How to read this.</strong> Read across each row to compare the two tracks at the same stage. Items marked pending or designed are already designed. What remains is deployment work, not redesign. Both values are synthetic sample data.</p></div>
     </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Exposure of a raw SSN to analysts</td><td>Dynamic data masking by default; unmasking limited to a privileged role and logged</td><td>Database</td><td><span class="sev sev-low">Documented live</span></td><td>Production reviews unmask events on a schedule.</td></tr>
+          <tr><td>Theft of stored data</td><td>Encryption at rest</td><td>Database</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Unauthorized access to the PDF</td><td>Site permissions and Conditional Access; trimming for AI use</td><td>SharePoint and retrieval</td><td><span class="sev sev-low">Documented live</span></td><td>Label-based controls once labels are applied.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Finding sensitive data</td><td>Built-in and custom classifiers for the SSN; manual tier on the PDF</td><td>Catalog and library</td><td><span class="sev sev-low">Documented live</span></td><td>Automatic labeling for documents needs E5 or an add-on.</td></tr>
+          <tr><td>Data residency</td><td>One table per country for structured records</td><td>Database</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Retention and disposal</td><td>Retention schedule for records; records label on documents</td><td>Both tracks</td><td><span class="sev sev-low">Documented live</span> for documents; <span class="sev sev-med">Design only</span> for structured data</td><td>Structured retention enforcement is designed, not built.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Status comes from our build records as of September 2026, not a live audit.</p>
+    </section>
+    <div class="prose">
+    </div>
     <section class="wide">
       <div class="table-wrap"><table><caption>Two data elements, creation to disposal</caption>
         <thead><tr><th>Stage</th><th>Track A: SSN in Azure SQL</th><th>Track B: private PDF in SharePoint</th></tr></thead>

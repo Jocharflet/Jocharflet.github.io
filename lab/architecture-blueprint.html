@@ -54,6 +54,32 @@
       <p class="lede">The end-to-end governed data flow in the lab, across structured sources (SQL and the data lake) and unstructured sources (SharePoint): discover, classify, protect, secure access, and ground AI.</p>
       <div class="callout"><p><strong>How to read this.</strong> Read top to bottom as the life of HR data in the lab. The status column separates what is live from what is pending or deferred. The final table lists enterprise controls we designed but did not deploy, mostly for licensing or cost reasons. Each deferred item is a documented decision with its reason, not an oversight.</p></div>
     </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Account takeover</td><td>Conditional Access with MFA; least-privilege roles</td><td>Identity</td><td><span class="sev sev-low">Documented live</span></td><td>Production adds a break-glass admin account (no cost; not yet built).</td></tr>
+          <tr><td>Secrets exposure</td><td>Managed identities and a key vault with soft-delete and purge protection</td><td>Identity</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Data leaking to AI users</td><td>Retrieval trimming by role before the model</td><td>Retrieval layer</td><td><span class="sev sev-low">Proven</span> See secure-RAG trimming</td><td>Real identity in production.</td></tr>
+          <tr><td>Public network exposure</td><td>Private endpoints</td><td>Network</td><td><span class="sev sev-med">Design only</span></td><td>Deferred on cost.</td></tr>
+          <tr><td>Data leaving through email and files</td><td>DLP policies</td><td>Microsoft 365</td><td><span class="sev sev-med">Pending</span> Next phase</td><td>Defined; not started.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Discovery and classification</td><td>Purview scan with built-in and custom classifiers</td><td>Data catalog</td><td><span class="sev sev-low">Documented live</span> 66 of 128 columns classified</td><td>Scan the synced document copies (planned).</td></tr>
+          <tr><td>Ownership and accountability</td><td>Required tags on every resource, enforced by policy</td><td>Platform</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Retention</td><td>Records retention label on genuine HR records</td><td>Microsoft 365</td><td><span class="sev sev-low">Documented live</span></td><td>Disposition review needs E5.</td></tr>
+          <tr><td>Cost governance</td><td>A monthly budget guardrail of about $45</td><td>Subscription</td><td><span class="sev sev-low">Documented live</span></td><td>None.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Status comes from our build records as of September 2026, not a live audit.</p>
+    </section>
+    <div class="prose">
+    </div>
     <section class="wide">
       <div class="table-wrap"><table><caption>Governed data flow, as documented September 2026</caption>
         <thead><tr><th>Stage</th><th>Service</th><th>In the lab</th><th>Status</th></tr></thead>

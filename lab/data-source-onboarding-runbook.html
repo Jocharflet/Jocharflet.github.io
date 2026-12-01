@@ -54,6 +54,31 @@
       <p class="lede">The operational path to bring a new data source under governance: the systems a team touches, in order, and the steps at each phase, for a structured feed and an unstructured repository.</p>
       <div class="callout"><p><strong>How to read this.</strong> Each phase must be complete before the next starts. Cost and audit are checkpoints inside every phase, not a final step. The runbook is written so it can be reused outside the lab; the Business Premium limits are noted where they apply.</p></div>
     </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Sources connected with stored or shared secrets</td><td>Managed identity for pipelines; any unavoidable secret in a key vault</td><td>Phase 2 and 3</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Untagged, ownerless resources</td><td>Policy blocks deployments without required tags</td><td>Every phase</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+          <tr><td>Access granted too broadly</td><td>Least-privilege roles and site permissions; Conditional Access confirmed</td><td>Phase 3</td><td><span class="sev sev-low">Documented live</span></td><td>Break-glass and role separation in production.</td></tr>
+          <tr><td>Gaps found only after go-live</td><td>Audit script run as the onboarding gate and weekly</td><td>Phase 7 and weekly</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Ownership</td><td>Every source registered with an owner before build</td><td>Phase 1</td><td><span class="sev sev-low">Documented live</span></td><td>None.</td></tr>
+          <tr><td>Classification</td><td>Expected classification set at intake; scan and coverage recorded</td><td>Phases 1 and 4</td><td><span class="sev sev-low">Documented live</span></td><td>Automatic labeling for documents needs E5 or an add-on.</td></tr>
+          <tr><td>Retention</td><td>Source mapped to the retention schedule before sign-off</td><td>Phase 5</td><td><span class="sev sev-low">Documented live</span></td><td>Automated structured disposal designed, not built.</td></tr>
+          <tr><td>Cost</td><td>Estimate at intake; budget check at sign-off</td><td>Phases 1 and 7</td><td><span class="sev sev-low">Documented live</span></td><td>None.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Status comes from our build records as of September 2026, not a live audit.</p>
+    </section>
+    <div class="prose">
+    </div>
     <section class="wide">
       <div class="table-wrap"><table><caption>Onboarding steps by phase</caption>
         <thead><tr><th>Phase</th><th>Structured source (API, SQL, data lake)</th><th>Unstructured source (SharePoint, files)</th></tr></thead>

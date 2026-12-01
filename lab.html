@@ -97,6 +97,32 @@
         <p>The ordered steps to bring a new structured or unstructured source under governance, with cost and audit gates at every phase.</p>
       </article>
     </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Status</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>Data leaking across roles through AI answers</td><td>Trim by role before retrieval; fail closed</td><td>Retrieval layer</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/secure-rag-trimming.html">Secure-RAG trimming</a></td></tr>
+          <tr><td>Stolen credentials</td><td>Managed identities; no stored secrets for data access</td><td>Identity</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/unstructured-to-ai-ready.html">Unstructured to AI-ready</a></td></tr>
+          <tr><td>Decisions that cannot be reconstructed</td><td>Audit record per AI access decision</td><td>Logging</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/secure-rag-trimming.html">Secure-RAG trimming</a></td></tr>
+          <tr><td>Labels that protect nothing</td><td>Audit of applied state; tenant labeling enabled</td><td>Compliance plane</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/purview-label-audit.html">Label audit</a></td></tr>
+          <tr><td>Silent configuration drift</td><td>Check that agent knowledge sources stay attached</td><td>AI configuration</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/unstructured-to-ai-ready.html">Unstructured to AI-ready</a></td></tr>
+          <tr><td>Harmful or runaway AI traffic</td><td>Content safety and token limits at a gateway</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td><a href="lab/ai-gateway-design.html">AI gateway</a></td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Status</th><th>Page</th></tr></thead>
+        <tbody>
+          <tr><td>Classification drives access</td><td>Tier from governed metadata used at retrieval</td><td>Data and retrieval layers</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/secure-rag-trimming.html">Secure-RAG trimming</a></td></tr>
+          <tr><td>Nothing lands unclassified</td><td>Required classification on documents; classification set at intake</td><td>Source and onboarding</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/data-source-onboarding-runbook.html">Onboarding runbook</a></td></tr>
+          <tr><td>Retention on the right records</td><td>Records label on genuine HR records only</td><td>Document level</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/purview-label-audit.html">Label audit</a></td></tr>
+          <tr><td>Traceability of AI answers</td><td>Document and chunk IDs in every audit record</td><td>Logging</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/secure-rag-trimming.html">Secure-RAG trimming</a></td></tr>
+          <tr><td>Ownership and cost</td><td>Required tags, owner at intake, budget guardrail</td><td>Platform</td><td><span class="sev sev-low">Documented live</span></td><td><a href="lab/architecture-blueprint.html">Architecture</a></td></tr>
+        </tbody>
+      </table></div>
+      <p class="meta">Proven means tested in the lab. Documented live means live in our build records as of September 2026. Design only means not deployed. All controls are described at design level; configuration details are intentionally left out.</p>
+    </section>
     <div class="prose">
       <h2 id="principles">Three working principles from the lab</h2>
       <ul>

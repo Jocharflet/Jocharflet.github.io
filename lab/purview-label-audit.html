@@ -53,6 +53,27 @@
       <h1>Labels published, never applied</h1>
       <p class="lede">A compliance audit of our own lab found that four sensitivity labels had been published to every user and applied to nothing. The configuration looked complete. It was not working, and only checking live items showed it. That check is what an audit is for.</p>
       <div class="callout"><p><strong>How to read this.</strong> This is a finding against our own build, written the way we would write one for a client: what was expected, what the live state showed, why, the fix, and the evidence. The lesson matters more than the product details.</p></div>
+    </div>
+    <section class="wide glance" aria-label="At a glance">
+      <h2 id="security-glance">Security controls at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Threat addressed</th><th>Control</th><th>Enforced at</th><th>Evidence in the lab</th><th>Remaining risk and what production adds</th></tr></thead>
+        <tbody>
+          <tr><td>Sensitivity labels that protect nothing</td><td>Audit of the applied state, not the policy screen</td><td>Compliance plane</td><td><span class="sev sev-low">Proven</span> Found labels published but applied to no document</td><td>Applying labels to the documents was pending at our last record. Production uses automatic labeling and mandatory labeling.</td></tr>
+          <tr><td>Classification that cannot be enforced</td><td>Move enforcement from a descriptive column to sensitivity labels</td><td>Compliance plane</td><td><span class="sev sev-low">Proven</span> Tenant file labeling enabled and verified</td><td>The lab’s labels carry no encryption by design, so the retrieval layer must enforce access.</td></tr>
+        </tbody>
+      </table></div>
+      <h2 id="governance-glance">Data governance at a glance</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Governance concern</th><th>Control</th><th>Applied at</th><th>Evidence in the lab</th><th>Remaining gap and next step</th></tr></thead>
+        <tbody>
+          <tr><td>Retention applied to the right records</td><td>A records retention label applied only to genuine HR records</td><td>Document level</td><td><span class="sev sev-low">Proven</span> Applied to the 2 HR records and verified per document</td><td>Event-based retention and disposition review need E5.</td></tr>
+          <tr><td>Evidence an auditor accepts</td><td>Item-level evidence: show a document that carries the label</td><td>Audit method</td><td><span class="sev sev-low">Proven</span> Per-document compliance details checked</td><td>Production samples items on a schedule.</td></tr>
+          <tr><td>Clear license boundaries</td><td>Business Premium limits documented</td><td>Program</td><td><span class="sev sev-low">Proven</span> Auto-labeling, admin-unit scoping, and Content explorer noted as E5</td><td>Recheck entitlements with Microsoft as licensing changes.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <div class="prose">
       <h2 id="finding">What the audit found (September 2026)</h2>
     </div>
     <section class="wide">
