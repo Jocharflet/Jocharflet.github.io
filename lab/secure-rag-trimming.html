@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Secure-RAG access trimming | John Fletcher</title>
+  <title>Secure-RAG Access Trimming | John Fletcher</title>
   <meta name="description" content="Real lab work: an Azure Function that trims documents by role before retrieval reaches the model, with an audit record per decision.">
   <!-- meta:start -->
   <link rel="canonical" href="https://jocharflet.github.io/lab/secure-rag-trimming.html">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="John Fletcher | Data and AI Governance">
-  <meta property="og:title" content="Secure-RAG access trimming | John Fletcher">
+  <meta property="og:title" content="Secure-RAG Access Trimming | John Fletcher">
   <meta property="og:description" content="Real lab work: an Azure Function that trims documents by role before retrieval reaches the model, with an audit record per decision.">
   <meta property="og:url" content="https://jocharflet.github.io/lab/secure-rag-trimming.html">
   <meta property="og:image" content="https://jocharflet.github.io/images/share-card.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="John Fletcher, Data and AI Governance: case studies, hands-on lab, templates, and the AI Governance Playbook">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Secure-RAG access trimming | John Fletcher">
+  <meta name="twitter:title" content="Secure-RAG Access Trimming | John Fletcher">
   <meta name="twitter:description" content="Real lab work: an Azure Function that trims documents by role before retrieval reaches the model, with an audit record per decision.">
   <meta name="twitter:image" content="https://jocharflet.github.io/images/share-card.png">
   <!-- meta:end -->
@@ -50,7 +50,7 @@
       Built and tested by us in our own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects our build records as of September 2026, not a live audit.
     </div>
     <div class="prose">
-      <h1>Secure-RAG access trimming</h1>
+      <h1>Secure-RAG Access Trimming</h1>
       <p class="lede">Microsoft Copilot honors sensitivity labels and permissions natively. A non-Microsoft AI model does not. To ground such a model on governed data safely, the access check has to be rebuilt in the retrieval layer. We built that layer and tested it by asking the same question as two different users.</p>
       <div class="callout"><p><strong>How to read this.</strong> The first half is what we deployed and tested. The second half is the repeatable pattern, which is what transfers to a real organization. Note the boundary and the path past it: the role is passed in the request because the lab has one user. Production replaces it with real Entra ID identity; the trimming logic stays the same.</p></div>
     </div>

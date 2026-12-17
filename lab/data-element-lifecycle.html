@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Data element lifecycle | John Fletcher</title>
+  <title>Data Element Lifecycle | John Fletcher</title>
   <meta name="description" content="Real lab work: a structured SSN and an unstructured private PDF followed from creation to disposal through classification, protection, access, AI use, and retention.">
   <!-- meta:start -->
   <link rel="canonical" href="https://jocharflet.github.io/lab/data-element-lifecycle.html">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="John Fletcher | Data and AI Governance">
-  <meta property="og:title" content="Data element lifecycle | John Fletcher">
+  <meta property="og:title" content="Data Element Lifecycle | John Fletcher">
   <meta property="og:description" content="Real lab work: a structured SSN and an unstructured private PDF followed from creation to disposal through classification, protection, access, AI use, and retention.">
   <meta property="og:url" content="https://jocharflet.github.io/lab/data-element-lifecycle.html">
   <meta property="og:image" content="https://jocharflet.github.io/images/share-card.png">
@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="John Fletcher, Data and AI Governance: case studies, hands-on lab, templates, and the AI Governance Playbook">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Data element lifecycle | John Fletcher">
+  <meta name="twitter:title" content="Data Element Lifecycle | John Fletcher">
   <meta name="twitter:description" content="Real lab work: a structured SSN and an unstructured private PDF followed from creation to disposal through classification, protection, access, AI use, and retention.">
   <meta name="twitter:image" content="https://jocharflet.github.io/images/share-card.png">
   <!-- meta:end -->
@@ -50,7 +50,7 @@
       Built and tested by us in our own Azure and Microsoft 365 Business Premium lab tenant, a personal environment for learning and teaching. It is single-user and holds synthetic sample data only, so identities are simulated where noted. Resource names, IDs, the tenant domain, and the region are replaced with placeholders such as <code>&lt;function-app&gt;</code>. Status reflects our build records as of September 2026, not a live audit.
     </div>
     <div class="prose">
-      <h1>Data element lifecycle</h1>
+      <h1>Data Element Lifecycle</h1>
       <p class="lede">Two private data elements followed from creation to disposal: a structured Social Security number in Azure SQL, and an unstructured private PDF in SharePoint. The same governance model applies to both. The mechanisms differ.</p>
       <div class="callout"><p><strong>How to read this.</strong> Read across each row to compare the two tracks at the same stage. Items marked pending or designed are already designed. What remains is deployment work, not redesign. Both values are synthetic sample data.</p></div>
     </div>
@@ -70,7 +70,7 @@
         <tbody>
           <tr><td>Finding sensitive data</td><td>Built-in and custom classifiers for the SSN; manual tier on the PDF</td><td>Catalog and library</td><td><span class="sev sev-low">Documented live</span></td><td>Automatic labeling for documents needs E5 or an add-on.</td></tr>
           <tr><td>Data residency</td><td>One table per country for structured records</td><td>Database</td><td><span class="sev sev-low">Documented live</span></td><td>None specific.</td></tr>
-          <tr><td>Retention and disposal</td><td>Retention schedule for records; records label on documents</td><td>Both tracks</td><td><span class="sev sev-low">Documented live</span> for documents; <span class="sev sev-med">Design only</span> for structured data</td><td>Structured retention enforcement is designed, not built.</td></tr>
+          <tr><td>Retention and disposal</td><td>Retention schedule for records; records label on documents</td><td>Both tracks</td><td><span class="sev sev-low">Documented live</span> for documents; <span class="sev sev-med">Design</span> for structured data</td><td>Structured retention enforcement is designed, not built.</td></tr>
         </tbody>
       </table></div>
       <p class="meta">Status comes from our build records as of September 2026, not a live audit.</p>
@@ -86,7 +86,7 @@
           <tr><td>3. Protect</td><td>Dynamic data masking on the column and encryption at rest (TDE). Azure Policy requires the classification tag at deployment. <span class="sev sev-low">Live</span></td><td>Sensitivity label and DLP on labeled content. <span class="sev sev-med">Pending</span></td></tr>
           <tr><td>4. Secure access</td><td>Conditional Access (MFA) for people, least-privilege roles, managed identity for services. <span class="sev sev-low">Live</span></td><td>Site permissions and Conditional Access (MFA). Label-based controls apply once labels are on. <span class="sev sev-low">Live</span></td></tr>
           <tr><td>5. Consume</td><td>Analysts see a masked value unless they hold a privileged role, and unmasking is logged. <span class="sev sev-low">Live</span></td><td>Opened in SharePoint under its permissions, or used by the AI agent: classification-aware (rung 1), and trimmed by role in the retrieval layer (rung 2, simulated identity). <span class="sev sev-low">Live</span></td></tr>
-          <tr><td>6. Retain and dispose</td><td>Per a retention schedule (<code>&lt;retention-schedule&gt;</code>), for example 7 years after employment, with jurisdiction variants. Structured retention enforcement is designed, not built. <span class="sev sev-med">Design only</span></td><td>HR records retention label (7 years, then delete) applied to the genuine HR records. Disposition review is E5; a Power Automate flow is the free stand-in. <span class="sev sev-low">Live</span> for the label</td></tr>
+          <tr><td>6. Retain and dispose</td><td>Per a retention schedule (<code>&lt;retention-schedule&gt;</code>), for example 7 years after employment, with jurisdiction variants. Structured retention enforcement is designed, not built. <span class="sev sev-med">Design</span></td><td>HR records retention label (7 years, then delete) applied to the genuine HR records. Disposition review is E5; a Power Automate flow is the free stand-in. <span class="sev sev-low">Live</span> for the label</td></tr>
         </tbody>
       </table></div>
 
