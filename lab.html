@@ -47,7 +47,7 @@
   <main>
     <div class="prose">
       <h1>Hands-on lab</h1>
-      <p class="lede">Case studies show how we think. This section shows what we have built. These are real controls, configured and tested in our own Azure and Microsoft 365 tenant.</p>
+      <p class="lede">Case studies show how we think. This section shows what we have built: real controls, configured and tested in an Azure and Microsoft 365 lab to prove each concept before production, understand the impact of a change, learn the operational cycles it requires, and plan implementations that stay on budget and are easy to support.</p>
       <div class="callout"><p><strong>How to read this.</strong> Unlike the hypothetical and anonymized case studies, everything here is our own hands-on work. The tenant is a personal lab: single-user, Microsoft 365 Business Premium, a self-imposed budget of about $45 a month, and synthetic sample data (7 HR documents across 5 jurisdictions and 4 classification tiers). Each page says what was built, what was designed, and what moving each control to production would involve. Resource names and IDs are replaced with placeholders such as <code>&lt;storage-account&gt;</code>.</p></div>
       <h2 id="what">What the lab covers</h2>
       <ul>
@@ -62,38 +62,38 @@
     </div>
     <div class="cards">
       <article class="card">
-        <div class="tag">Built and proven</div>
-        <h3><a href="lab/secure-rag-trimming.html">Secure-RAG access trimming</a></h3>
+        <div class="tag">Built and Proven</div>
+        <h3><a href="lab/secure-rag-trimming.html">Secure-RAG Access Trimming</a></h3>
         <p>An Azure Function removes documents a role may not see before anything reaches the model, and writes an audit record for every decision. Tested by asking the same question as two different users. An HR user’s answer drew on all 7 documents, and a general employee’s drew on 5, with the 2 HR-only documents withheld.</p>
       </article>
       <article class="card">
         <div class="tag">Built</div>
-        <h3><a href="lab/unstructured-to-ai-ready.html">Unstructured content to AI-ready</a></h3>
+        <h3><a href="lab/unstructured-to-ai-ready.html">Unstructured Content to AI-Ready</a></h3>
         <p>A governed SharePoint library synced to a data lake with no stored credentials, plus a separate metadata layer that makes an AI agent classification-aware.</p>
       </article>
       <article class="card">
-        <div class="tag">Finding and fix</div>
-        <h3><a href="lab/purview-label-audit.html">Labels published, never applied</a></h3>
+        <div class="tag">Implementation</div>
+        <h3><a href="lab/purview-label-audit.html">Labels Published, Never Applied</a></h3>
         <p>A Purview audit found four sensitivity labels published to every user and applied to nothing. What was wrong, how it was fixed, and the lesson: verify, don’t assume.</p>
       </article>
       <article class="card">
-        <div class="tag">Design only</div>
-        <h3><a href="lab/ai-gateway-design.html">AI gateway governance</a></h3>
+        <div class="tag">Design</div>
+        <h3><a href="lab/ai-gateway-design.html">AI Gateway Governance</a></h3>
         <p>An Azure API Management GenAI gateway design that governs model, MCP, and agent traffic in one place. Kept as a design because the cheapest suitable tier exceeds the lab’s budget.</p>
       </article>
       <article class="card">
         <div class="tag">Visual</div>
-        <h3><a href="lab/architecture-blueprint.html">Lab architecture blueprint</a></h3>
+        <h3><a href="lab/architecture-blueprint.html">Lab Architecture Blueprint</a></h3>
         <p>The end-to-end governed data flow: ingest, classify, protect, secure access, and ground AI, with what is live and what is deferred.</p>
       </article>
       <article class="card">
         <div class="tag">Visual</div>
-        <h3><a href="lab/data-element-lifecycle.html">Data element lifecycle</a></h3>
+        <h3><a href="lab/data-element-lifecycle.html">Data Element Lifecycle</a></h3>
         <p>Two private data elements, a structured SSN and an unstructured PDF, followed from creation to disposal.</p>
       </article>
       <article class="card">
         <div class="tag">Visual</div>
-        <h3><a href="lab/data-source-onboarding-runbook.html">Data source onboarding runbook</a></h3>
+        <h3><a href="lab/data-source-onboarding-runbook.html">Data Source Onboarding Runbook</a></h3>
         <p>The ordered steps to bring a new structured or unstructured source under governance, with cost and audit gates at every phase.</p>
       </article>
     </div>
@@ -107,7 +107,7 @@
           <tr><td>Decisions that cannot be reconstructed</td><td>Audit record per AI access decision</td><td>Logging</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/secure-rag-trimming.html">Secure-RAG trimming</a></td></tr>
           <tr><td>Labels that protect nothing</td><td>Audit of applied state; tenant labeling enabled</td><td>Compliance plane</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/purview-label-audit.html">Label audit</a></td></tr>
           <tr><td>Silent configuration drift</td><td>Check that agent knowledge sources stay attached</td><td>AI configuration</td><td><span class="sev sev-low">Proven</span></td><td><a href="lab/unstructured-to-ai-ready.html">Unstructured to AI-ready</a></td></tr>
-          <tr><td>Harmful or runaway AI traffic</td><td>Content safety and token limits at a gateway</td><td>Gateway</td><td><span class="sev sev-med">Design only</span></td><td><a href="lab/ai-gateway-design.html">AI gateway</a></td></tr>
+          <tr><td>Harmful or runaway AI traffic</td><td>Content safety and token limits at a gateway</td><td>Gateway</td><td><span class="sev sev-med">Design</span></td><td><a href="lab/ai-gateway-design.html">AI gateway</a></td></tr>
         </tbody>
       </table></div>
       <h2 id="governance-glance">Data governance at a glance</h2>
@@ -121,7 +121,7 @@
           <tr><td>Ownership and cost</td><td>Required tags, owner at intake, budget guardrail</td><td>Platform</td><td><span class="sev sev-low">Documented live</span></td><td><a href="lab/architecture-blueprint.html">Architecture</a></td></tr>
         </tbody>
       </table></div>
-      <p class="meta">Proven means tested in the lab. Documented live means live in our build records as of September 2026. Design only means not deployed. All controls are described at design level; configuration details are intentionally left out.</p>
+      <p class="meta">Proven means tested in the lab. Documented live means live in our build records as of September 2026. Design means designed but not deployed. All controls are described at design level; configuration details are intentionally left out.</p>
     </section>
     <div class="prose">
       <h2 id="principles">Three working principles from the lab</h2>
