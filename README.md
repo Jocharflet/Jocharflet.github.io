@@ -1,6 +1,6 @@
 # John Fletcher: Data and AI Governance Portfolio
 
-A static portfolio site for John Fletcher, Fletcher Consulting Group. It presents practical data governance and AI governance work as inspectable artifacts: case studies, reusable templates, and a checklist.
+A static portfolio site for John Fletcher, data, privacy, and AI governance practitioner. It presents practical data governance and AI governance work as inspectable artifacts: case studies, reusable templates, and a checklist.
 
 Every case study is labeled at the top as either **hypothetical** or **anonymized**.
 
